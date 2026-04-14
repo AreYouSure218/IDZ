@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ElectroWorld</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header class="header">
+<!-- ЛОГО І НАВІГАЦІЯ -->
+<div class="header-left">
+
+    <div class="logo">
+        <img src="Foto/Screenshot_2.png" alt="logo">
+        ElectroWorld
+    </div>
+
+    <nav class="nav">
+        <div class="dropdown services-dropdown">
+    <button class="dropbtn">Послуги ▾</button>
+
+    <div class="mega-menu">
+        <div class="mega-column">
+            <h4>ТЕХНІКА ДЛЯ КУХНІ</h4>
+            <a href="https://www.foxtrot.com.ua/uk/portal-krupnaya-bitovaya-tehnika.html"><b>Велика побутова</b><br><span>Холодильники, плити...</span></a>
+            <a href="https://www.foxtrot.com.ua/uk/portal-stirka-glazhka.html"><b>Прання та прасування</b><br><span>Пральні машини...</span></a>
+            <a href="https://www.foxtrot.com.ua/uk/portal-klimaticheskaya-tehnika.html"><b>Кліматична техніка</b><br><span>Кондиціонери...</span></a>
+        </div>
+
+        <div class="mega-column">
+            <h4>ТЕЛЕВІЗОРИ</h4>
+            <a href="https://www.foxtrot.com.ua/uk/shop/led_televizory.html"><b>Смарт телевізори</b><br><span>Сучасні моделі...</span></a>
+            <a href="https://www.foxtrot.com.ua/uk/portal-proektori.html"><b>Проектори</b><br><span>Якісне зображення...</span></a>
+            <a href="https://www.foxtrot.com.ua/uk/portal-aksessuari-k-televizoram.html"><b>Аксесуари</b><br><span>Кабелі, пульти...</span></a>
+        </div>
+
+        <div class="mega-column">
+            <h4>ПОРТФОЛІО</h4>
+            <a href="#"><b>Наші роботи</b></a>
+            <a href="#reviews"><b>Відгуки</b></a>
+            <a href="#faq"><b>Контакти</b></a>
+        </div>
+
+        <div class="mega-banner">
+            <h3>Техніка зі знижкою для дому</h3>
+            <p>Обирайте вигідно: акційні товари для вашого комфорту.</p>
+            <a href="https://www.foxtrot.com.ua/uk/actions?active=active" class="details-link">Детальніше →</a>
+        </div>
+    </div>
+</div>
+        <a href="https://www.foxtrot.com.ua/?srsltid=AfmBOopWp3CTsNCzo9FtaHEYDHd03ZEJflrhXd50_uHi7NRnjRhDNsdk">Головна</a>
+        <a href="https://rozetka.com.ua/ua/pages/about/">Про нас</a>
+        <div class="dropdown">
+    <button class="dropbtn">Ще ▾</button>
+
+    <div class="dropdown-content">
+        <button class="scroll-to-faq">Часті питання</button>
+        <button class="scroll-to-contact">Зв'язок</button>
+    </div>
+</div>
+    </nav>
+
+</div>
+
+<!-- ЛОГІН МОДАЛЬНЕ ВІКНО -->
+<button class="login-button">Увійти</button>
+
+<div class="user-menu">
+    <div class="user-avatar">
+        <img src="Foto/avatar.png" alt="avatar">
+    </div>
+
+    <div class="user-dropdown">
+        <button class="profile-btn">Профіль</button>
+        <button class="logout-btn">Вийти з акаунту</button>
+    </div>
+</div>
+
+<div class="modal" id="loginModal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    
+    <h2>Вхід</h2>
+    
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Пароль">
+    
+    <button type="button" class="register-btn register-open">Реєстрація</button>
+    <button class="login-btn">Увійти</button>
+  </div>
+</div>
+
+<!-- РЕЄСТРАЦІЯ МОДАЛЬНЕ ВІКНО -->
+<div id="registerModal" class="modal">
+  <div class="modal-content">
+    <span class="close register-close">&times;</span>
+
+    <h2>Реєстрація</h2>
+
+    <input id="name" type="text" placeholder="Введіть ваше ім’я">
+    <div id="nameError" class="error"></div>
+
+    <input id="surname" type="text" placeholder="Введіть ваше прізвище">
+    <div id="surnameError" class="error"></div>
+
+    <input id="phone" type="tel" placeholder="Введіть номер телефону">
+    <div id="phoneError" class="error"></div>
+
+    <input id="email" type="email" placeholder="Введіть вашу електронну пошту">
+    <div id="emailError" class="error"></div>
+
+    <input id="password" type="password" placeholder="Створіть пароль">
+    <div id="passwordError" class="error"></div>
+
+    <input id="confirmPassword" type="password" placeholder="Підтвердіть пароль">
+    <div id="confirmError" class="error"></div>
+
+    <button type="button" class="register-btn register-submit">Зареєструватись</button>
+  </div>
+</div>
+
+<!-- МОДАЛЬНЕ ВІКНО ПРОФІЛЮ -->
+<div id="profileModal" class="modal">
+  <div class="modal-content">
+    <span class="close profile-close">&times;</span>
+
+    <h2>Мій профіль</h2>
+
+    <p><b>Ім’я:</b> <span id="profileName"></span></p>
+    <p><b>Прізвище:</b> <span id="profileSurname"></span></p>
+    <p><b>Телефон:</b> <span id="profilePhone"></span></p>
+    <p><b>Email:</b> <span id="profileEmail"></span></p>
+  </div>
+</div>
+
+</header>
+
+<section class="hero">
+
+<h1>
+Техніка для<br>
+кожного дому
+</h1>
+
+<p>
+Великий вибір побутової техніки для кухні, дому та розваг. Знижки, новинки, швидка доставка. Обирайте зручно та комфортно разом з нами. Перегляньте наші пропозиції та знайдіть ідеальний товар для себе.
+</p>
+
+<div class="hero-buttons">
+<button class="btn-primary">Дивитись все</button>
+<button class="btn-outline scroll-to-contact">Зв'язатися</button>
+</div>
+
+<div class="showcase">
+
+    <div class="showcase-side left">
+        <img src="Foto/zachem-uvlazhnyat-vozduh-v-kvartire.jpg">
+    </div>
+
+    <div class="showcase-main">
+        <img src="Foto/800_0_1654537558-9778.jpg">
+    </div>
+
+    <div class="showcase-side right">
+        <img src="Foto/electronica-3-min.jpg">
+    </div>
+
+</div>
+
+</section>
+
+<!-- ФУНКЦІЇ -->
+<section class="features">
+
+<h2>Техніка для сучасного життя</h2>
+
+<p>
+Вибирайте надійну техніку для дому, кухні та розваг.
+</p>
+
+<div class="cards">
+
+<div class="card kitchen">
+<h3>Кухонна техніка</h3>
+<p>Все для приготування: блендери, мікрохвильовки, мультиварки. Легко готувати, просто доглядати, економія часу щодня.</p>
+</div>
+
+<div class="card laundry">
+<h3>Прання та клімат</h3>
+<p>Пральні машини, праски, кліматична техніка для вашого комфорту. Чистота та затишок у кожній кімнаті.</p>
+</div>
+
+<div class="card tv">
+<h3>Телевізори й проектори</h3>
+<p>Яскраве зображення та якісний звук для домашніх розваг. Вибирайте моделі для всіх родин.</p>
+</div>
+
+<div class="card big-tech">
+<h3>Велика побутова</h3>
+<p>Надійна техніка для дому: холодильники, плити, посудомийки. Зручність та довговічність у кожній деталі.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- КАТЕГОРІЇ ТЕХНІКИ -->
+<section class="tv-section">
+
+<p class="small-title">КАТЕГОРІЇ ТЕХНІКИ</p>
+
+<h2>Техніка для кожного дому</h2>
+
+<p class="subtitle">
+Оберіть потрібну категорію техніки для кухні, дому чи розваг. Знайдіть усе для комфорту, затишку та сучасного життя. Легко обирайте потрібне — швидко, зручно, вигідно.
+</p>
+
+<div class="tv-content">
+
+<div class="tv-image">
+<img id="mainImage" src="Foto/1660319193-5547.jfif">
+</div>
+
+<div class="tv-info" id="mainText">
+
+<h3>Смарт телевізори</h3>
+<p>Яскрава картинка, сучасні функції. Дивіться улюблені фільми з комфортом.</p>
+
+<h3>Проектори</h3>
+<p>Великий екран, кіноатмосфера. Перетворіть будь-яку стіну на домашній кінотеатр.</p>
+
+<h3>Аксесуари для домашнього кінотеатру</h3>
+<p>Звук, світло, зручність. Створіть ефект присутності у власній вітальні.</p>
+
+<button class="tv-btn">Детальніше</button>
+
+</div>
+
+</div>
+
+<div class="tv-bottom">
+
+    <div class="tv-item active">
+        <h4>Кухонна техніка</h4>
+        <p>Все для приготування їжі та напоїв: блендери, мікрохвильовки, кавоварки та інше.</p>
+    </div>
+
+    <div class="tv-item">
+        <h4>Велика побутова</h4>
+        <p>Холодильники, плити, посудомийки — надійна техніка для вашого дому.</p>
+    </div>
+
+    <div class="tv-item">
+        <h4>Прання та клімат</h4>
+        <p>Пральні машини, праски, кондиціонери та очищувачі повітря.</p>
+    </div>
+
+    <div class="tv-item">
+        <h4>Телевізори й проектори</h4>
+        <p>Сучасні телевізори, проєктори та аксесуари для домашнього кінотеатру.</p>
+    </div>
+
+</div>
+
+</section>
+
+<!-- РОЗПРОДАЖ -->
+<section class="sale">
+
+    <div class="sale-card">
+
+        <div class="sale-content">
+
+            <div class="sale-image">
+                <img src="Foto/68f2219f5330c4e93eed452c_510cc28f-abd3-48d8-995d-e4a4adc8d116.avif">
+            </div>
+
+            <div class="sale-text">
+
+                <h2>Знижки на техніку вже тут</h2>
+
+                <ul>
+                    <li>Вигідна доставка та гарантія</li>
+                    <li>Швидкий вибір для кожного</li>
+                    <li>Підтримка клієнтів цілодобово</li>
+                </ul>
+
+                <button class="sale-btn" >Купити зараз</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ВІДГУКИ -->
+<section class="reviews" id="reviews">
+
+<p class="reviews-small">ВІДГУКИ КЛІЄНТІВ</p>
+
+<div class="reviews-header">
+<h2>Довіряють нашому сервісу</h2>
+<p>
+Ми цінуємо кожного покупця. Ось що говорять наші клієнти про якість нашої техніки та обслуговування.
+</p>
+</div>
+
+<div class="reviews-cards">
+
+<!-- Відгук 1 -->
+<div class="review-card">
+<div class="avatar">
+    <img src="Foto/149452.png">
+</div>
+<h4>Артем Савченко</h4>
+<p>
+Замовлення прийшло швидко, все працює чудово. Дуже задоволений сервісом та цінами від ElectroWorld.
+</p>
+</div>
+
+<!-- Відгук 2 -->
+<div class="review-card">
+<div class="avatar">
+    <img src="Foto/149452.png">
+</div>
+<h4>Вікторія Литвин</h4>
+<p>
+Професійна консультація і великий вибір. Купувала тут вже не раз — рекомендую!
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ТОВАРИ -->
+<section class="products">
+
+<h2>Новинки та популярне зараз</h2>
+
+<div class="products-cards">
+
+<div class="product-card">
+<img src="Foto/top-5-smartfoniv-z-najkrashchym-pryjomom-sygnalu-u-2025-rotsi-1-8-prod_xl.jpg">
+<h3>Телефони</h3>
+<p>Будь на зв'язку завжди — обери смартфон, що підходить саме тобі.</p>
+</div>
+
+<div class="product-card">
+<img src="Foto/controller-gruppenbild-2240x1260.jpg">
+<h3>Для геймерів</h3>
+<p>Відчуй справжній драйв гри — техніка, що піднімає рівень твого геймінгу.</p>
+</div>
+
+<div class="product-card">
+<img src="Foto/laptopvsdesktop-780x439.jpg">
+<h3>Ноутбуки, ПК, планшети</h3>
+<p>Працюй, твори, розважайся — потужність для будь-яких завдань.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ЧАСТІ ПИТАННЯ -->
+<section class="faq" id="faq">
+
+<p class="faq-small">ЧАСТІ ПИТАННЯ</p>
+
+<h2>Відповіді на ваші питання</h2>
+
+<p class="faq-subtitle">
+Тут зібрані найпоширеніші питання про наші товари, оплату, доставку та гарантію.
+Якщо не знайшли відповідь — пишіть нам, і ми допоможемо.
+</p>
+
+<div class="faq-list">
+
+<div class="faq-item">
+<h3>Як оформити замовлення?</h3>
+<p>Оберіть товар, додайте в кошик і натисніть «Купити». Далі заповніть дані для доставки та підтвердіть замовлення.</p>
+</div>
+
+<div class="faq-item">
+<h3>Які способи оплати доступні?</h3>
+<p>Можна оплатити карткою онлайн, готівкою при отриманні або через банківський переказ. Виберіть зручний для вас спосіб.</p>
+</div>
+
+<div class="faq-item">
+<h3>Як працює доставка?</h3>
+<p>Доставляємо по всій Україні. Термін доставки — 1–3 дні. Ви можете обрати кур’єра або самовивіз із нашого магазину.</p>
+</div>
+
+<div class="faq-item">
+<h3>Чи є гарантія на техніку?</h3>
+<p>На всю техніку діє офіційна гарантія від виробника. Деталі гарантії вказані в описі кожного товару.</p>
+</div>
+
+</div>
+
+<a href="#" class="faq-link">Задати питання →</a>
+
+</section>
+
+<!-- КОНТАКТИ -->
+<section class="contact" id="contact">
+
+<h2>Зв’яжіться з нами</h2>
+<p class="contact-subtitle">
+Є питання? Напишіть нам — допоможемо швидко та просто.
+</p>
+
+<div class="contact-box">
+
+<!-- 🔥 ВАЖЛИВО: форма -->
+<form class="contact-form" action="send.php" method="POST">
+
+<div class="row">
+<input type="text" name="first_name" placeholder="First name" required>
+<input type="text" name="last_name" placeholder="Last name" required>
+</div>
+
+<div class="row">
+<input type="email" name="email" placeholder="email@website.com" required>
+<input type="text" name="phone" placeholder="1 (555) 000-0000" required>
+</div>
+
+<p class="role-title">ВАША РОЛЬ</p>
+
+<div class="roles">
+<label><input type="radio" name="role" value="Покупець"> Покупець</label>
+<label><input type="radio" name="role" value="Партнер"> Партнер</label>
+<label><input type="radio" name="role" value="Постачальник"> Постачальник</label>
+<label><input type="radio" name="role" value="Інше"> Інше</label>
+</div>
+
+<textarea name="message" placeholder="Type your message..." required></textarea>
+
+<button type="submit" class="contact-btn">Send message</button>
+
+</form>
+
+<!-- Права частина -->
+<div class="contact-info">
+
+<h3>Контактна інформація</h3>
+
+<p>Ми завжди раді допомогти з вибором техніки чи консультацією.</p>
+
+<div class="info-item">📞 +380 98 718 2314</div>
+<div class="info-item">✉️ email@gmail.com</div>
+<div class="info-item">📍 м. Запоріжжя, Україна</div>
+
+</div>
+
+</div>
+</section>
+<!-- ФУТЕР -->
+<footer class="footer">
+
+<div class="footer-container">
+
+<div class="footer-logo">
+<div class="logo-box"></div>
+<h3>ELECTROWORLD</h3>
+
+<button class="footer-btn scroll-to-contact">Зв'язатися</button>
+</div>
+
+<div class="footer-links">
+
+<div>
+<p class="footer-title">Категорії</p>
+<a href="https://www.foxtrot.com.ua/?srsltid=AfmBOopWp3CTsNCzo9FtaHEYDHd03ZEJflrhXd50_uHi7NRnjRhDNsdk">Головна</a>
+<a href="https://rozetka.com.ua/ua/pages/about/">Про нас</a>
+<a href="https://www.foxtrot.com.ua/uk/home/allcategories">Послуги</a>
+<a href="https://faq.foxtrot.com.ua/">Портфоліо</a>
+<a href="#faq">Контакти</a>
+</div>
+
+<div>
+<p class="footer-title">Техніка</p>
+<a href="#">Кухня</a>
+<a href="#">Дім</a>
+<a href="#">Прання</a>
+<a href="#">Клімат</a>
+<a href="#">Телевізори</a>
+</div>
+
+<div>
+<p class="footer-title">Інше</p>
+<a href="#">Проектори</a>
+<a href="#">Аксесуари</a>
+<a href="#">Знижки</a>
+<a href="#">Новинки</a>
+<a href="#">Популярне</a>
+</div>
+
+<div>
+<p class="footer-title">Інфо</p>
+<a href="https://help.rozetka.com.ua/p/97-dostavka/">Доставка</a>
+<a href="https://help.rozetka.com.ua/p/99-oplata-53/">Оплата</a>
+<a href="https://help.rozetka.com.ua/p/105-harantijne-obsluhovuvannya/">Гарантія</a>
+<a href="https://help.rozetka.com.ua/p/102-povernennya-tovaru/">Повернення</a>
+<a href="https://rozetka.com.ua/ua/contacts/">Підтримка</a>
+</div>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+<p>Всі права захищені © 2026 ElectroWorld</p>
+
+
+<div class="footer-policy">
+<a href="https://rozetka.com.ua/ua/pages/legal_terms/">Умови</a>
+<a href="https://rozetka.com.ua/ua/pages/privacy/">Політика</a>
+<a href="https://rozetka.com.ua/ua/contacts/">Підтримка</a>
+</div>
+
+</div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
