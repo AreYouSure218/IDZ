@@ -1,0 +1,18 @@
+[
+    {
+        "name": "Владислав",
+        "surname": "Назаренко",
+        "phone": "18304239403924",
+        "email": "nazarenkovlad1610@gmail.com",
+        "password": "$2y$10$kbPyJLk0Rfj2gN3F86Kgp.eefoMfEoVc6bpu5qiMiJVfZru6qs.sy",
+        "time": "2026-04-26 13:39:02"
+    },
+    {
+        "name": "Влад",
+        "surname": "Назвлдуалус",
+        "phone": "313349324394343",
+        "email": "test@gmail.com",
+        "password": "$2y$10$fnTE4VgTmfEAXO2vSC9k8.e\/Or0cA5qlYlWzGBTCvLvM9KIhQoHVC",
+        "time": "2026-04-26 13:45:22"
+    }
+]

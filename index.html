@@ -421,17 +421,32 @@
 
 <div class="contact-box">
 
-<!-- 🔥 ВАЖЛИВО: форма -->
-<form class="contact-form" action="send.php" method="POST">
+<form class="contact-form" action="send.php" method="POST" novalidate>
 
 <div class="row">
-<input type="text" name="first_name" placeholder="First name" required>
-<input type="text" name="last_name" placeholder="Last name" required>
+    <div style="flex:1">
+        <input type="text" name="first_name" placeholder="First name">
+        <div class="error" id="firstNameError"></div>
+    </div>
+
+    <div style="flex:1">
+        <input type="text" name="last_name" placeholder="Last name">
+        <div class="error" id="lastNameError"></div>
+    </div>
 </div>
 
 <div class="row">
-<input type="email" name="email" placeholder="email@website.com" required>
-<input type="text" name="phone" placeholder="1 (555) 000-0000" required>
+
+    <div style="flex:1">
+        <input type="email" name="email" placeholder="email@website.com">
+        <div class="error" id="contactEmailError"></div>
+    </div>
+
+    <div style="flex:1">
+        <input type="text" name="phone" placeholder="1 (555) 000-0000">
+        <div class="error" id="contactPhoneError"></div>
+    </div>
+
 </div>
 
 <p class="role-title">ВАША РОЛЬ</p>
@@ -444,6 +459,7 @@
 </div>
 
 <textarea name="message" placeholder="Type your message..." required></textarea>
+<div class="error" id="messageError"></div>
 
 <button type="submit" class="contact-btn">Send message</button>
 

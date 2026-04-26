@@ -1,4 +1,4 @@
-// ================= МОДАЛКИ =================
+// ================= МОДАЛІ =================
 
 // логін
 const modal = document.getElementById("loginModal");
@@ -8,6 +8,16 @@ const closeBtn = document.querySelector(".close");
 // юзер
 const userMenu = document.querySelector(".user-menu");
 const avatar = document.querySelector(".user-avatar");
+
+avatar.addEventListener("click", (e) => {
+    e.stopPropagation();
+    userMenu.classList.toggle("active");
+});
+
+document.addEventListener("click", () => {
+    userMenu.classList.remove("active");
+});
+
 const loginButton = document.querySelector(".login-button");
 
 // відкриття
@@ -30,7 +40,6 @@ const registerClose = document.querySelector(".register-close");
 
 // відкриття реєстрації
 registerBtn.addEventListener("click", () => {
-
     modal.classList.remove("show");
     setTimeout(() => (modal.style.display = "none"), 300);
 
@@ -51,8 +60,6 @@ const registerSubmit = document.querySelector(".register-submit");
 let formSubmitted = false;
 
 function validateForm() {
-
-    // значення
     const userName = document.getElementById("name").value.trim();
     const surname = document.getElementById("surname").value.trim();
     const phone = document.getElementById("phone").value.trim();
@@ -60,7 +67,6 @@ function validateForm() {
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
 
-    // помилки
     const nameError = document.getElementById("nameError");
     const surnameError = document.getElementById("surnameError");
     const phoneError = document.getElementById("phoneError");
@@ -68,7 +74,6 @@ function validateForm() {
     const passwordError = document.getElementById("passwordError");
     const confirmError = document.getElementById("confirmError");
 
-    // ховаємо всі
     [
         nameError,
         surnameError,
@@ -80,109 +85,92 @@ function validateForm() {
 
     let valid = true;
 
-    // ===== ПУСТІ ПОЛЯ =====
-
-    if (userName === "") {
+    if (!userName) {
         nameError.textContent = "Заповніть поле";
         nameError.style.display = "block";
         valid = false;
     }
 
-    if (surname === "") {
+    if (!surname) {
         surnameError.textContent = "Заповніть поле";
         surnameError.style.display = "block";
         valid = false;
     }
 
-    if (phone === "") {
+    if (!phone) {
         phoneError.textContent = "Заповніть поле";
         phoneError.style.display = "block";
         valid = false;
     }
 
-    if (email === "") {
+    if (!email) {
         emailError.textContent = "Заповніть поле";
         emailError.style.display = "block";
         valid = false;
     }
 
-    if (password === "") {
+    if (!password) {
         passwordError.textContent = "Заповніть поле";
         passwordError.style.display = "block";
         valid = false;
     }
 
-    if (confirmPassword === "") {
+    if (!confirmPassword) {
         confirmError.textContent = "Заповніть поле";
         confirmError.style.display = "block";
         valid = false;
     }
 
-    // ===== ІМ'Я / ПРІЗВИЩЕ =====
-
-    if (userName !== "" && !/^[А-Яа-яІіЇїЄєҐґA-Za-z]+$/.test(userName)) {
+    if (userName && !/^[А-Яа-яІіЇїЄєҐґA-Za-z]+$/.test(userName)) {
         nameError.textContent = "Тільки букви";
         nameError.style.display = "block";
         valid = false;
     }
 
-    if (surname !== "" && !/^[А-Яа-яІіЇїЄєҐґA-Za-z]+$/.test(surname)) {
+    if (surname && !/^[А-Яа-яІіЇїЄєҐґA-Za-z]+$/.test(surname)) {
         surnameError.textContent = "Тільки букви";
         surnameError.style.display = "block";
         valid = false;
     }
 
-    // ===== ТЕЛЕФОН =====
-
-    if (phone !== "" && !/^[0-9]+$/.test(phone)) {
+    if (phone && !/^[0-9]+$/.test(phone)) {
         phoneError.textContent = "Тільки цифри";
         phoneError.style.display = "block";
         valid = false;
-    } else if (phone !== "" && phone.length < 10) {
+    } else if (phone && phone.length < 10) {
         phoneError.textContent = "Мінімум 10 цифр";
         phoneError.style.display = "block";
         valid = false;
     }
 
-    // ===== EMAIL =====
-
     const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     const hasCyrillic = /[а-яА-ЯёЁіІїЇєЄ]/;
 
-    if (email !== "" && hasCyrillic.test(email)) {
+    if (email && hasCyrillic.test(email)) {
         emailError.textContent = "Тільки латиниця";
         emailError.style.display = "block";
         valid = false;
-    } 
-    else if (email !== "" && !email.includes("@")) {
+    } else if (email && !email.includes("@")) {
         emailError.textContent = "Потрібен знак @";
         emailError.style.display = "block";
         valid = false;
-    } 
-    else if (email !== "" && !email.includes(".")) {
+    } else if (email && !email.includes(".")) {
         emailError.textContent = "Потрібен домен (.com)";
         emailError.style.display = "block";
         valid = false;
-    } 
-    else if (email !== "" && !emailPattern.test(email)) {
+    } else if (email && !emailPattern.test(email)) {
         emailError.textContent = "Невірний формат";
         emailError.style.display = "block";
         valid = false;
     }
 
-    // ===== ПАРОЛЬ =====
-
-    if (password !== "" && password.length < 6) {
+    if (password && password.length < 6) {
         passwordError.textContent = "Мінімум 6 символів";
         passwordError.style.display = "block";
         valid = false;
     }
 
-    if (
-        password !== "" &&
-        confirmPassword !== "" &&
-        password !== confirmPassword
-    ) {
+    if (password && confirmPassword && password !== confirmPassword) {
         confirmError.textContent = "Паролі не співпадають";
         confirmError.style.display = "block";
         valid = false;
@@ -194,7 +182,6 @@ function validateForm() {
 // ================= TOAST =================
 
 function showToast(message, type = "success") {
-
     const msg = document.createElement("div");
     msg.className = "success-toast";
 
@@ -203,7 +190,6 @@ function showToast(message, type = "success") {
     }
 
     msg.textContent = message;
-
     document.body.appendChild(msg);
 
     setTimeout(() => msg.classList.add("show"), 10);
@@ -217,56 +203,57 @@ function showToast(message, type = "success") {
 // ================= РЕЄСТРАЦІЯ (SUBMIT) =================
 
 registerSubmit.addEventListener("click", () => {
-
     formSubmitted = true;
 
-    if (validateForm()) {
+    if (!validateForm()) return;
 
-        const userName = document.getElementById("name").value.trim();
-        const surname = document.getElementById("surname").value.trim();
-        const phone = document.getElementById("phone").value.trim();
-        const email = document.getElementById("email").value.trim();
-        const password = document.getElementById("password").value;
+    const userName = document.getElementById("name").value.trim();
+    const surname = document.getElementById("surname").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
 
-        // всі користувачі
-        let users = JSON.parse(localStorage.getItem("users")) || [];
+    const newUser = {
+        name: userName,
+        surname: surname,
+        phone: phone,
+        email: email,
+        password: password
+    };
 
-        // перевірка email
-        const existingUser = users.find(user => user.email === email);
-
-        if (existingUser) {
+    fetch("register.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(newUser)
+    })
+    .then(res => res.text())
+    .then(data => {
+        if (data === "exists") {
             const emailError = document.getElementById("emailError");
             emailError.textContent = "Цей email вже зареєстрований";
             emailError.style.display = "block";
             return;
         }
 
-        // новий юзер
-        const newUser = {
-            name: userName,
-            surname: surname,
-            phone: phone,
-            email: email,
-            password: password
-        };
+        if (data === "success") {
+            document.getElementById("name").value = "";
+            document.getElementById("surname").value = "";
+            document.getElementById("phone").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("password").value = "";
+            document.getElementById("confirmPassword").value = "";
 
-        users.push(newUser);
+            registerModal.classList.remove("show");
+            setTimeout(() => (registerModal.style.display = "none"), 300);
 
-        localStorage.setItem("users", JSON.stringify(users));
-
-        // очистка
-        document.getElementById("name").value = "";
-        document.getElementById("surname").value = "";
-        document.getElementById("phone").value = "";
-        document.getElementById("email").value = "";
-        document.getElementById("password").value = "";
-        document.getElementById("confirmPassword").value = "";
-
-        registerModal.classList.remove("show");
-        setTimeout(() => (registerModal.style.display = "none"), 300);
-
-        showToast("Акаунт створено ✅ Увійдіть у нього");
-    }
+            showToast("Акаунт створено ✅ Увійдіть у нього");
+        }
+    })
+    .catch(() => {
+        showToast("Сервер не відповідає ❌", "error");
+    });
 });
 
 // ================= ПЕРЕХОДИ =================
@@ -298,14 +285,11 @@ inputs.forEach(input => {
 const dropdowns = document.querySelectorAll(".dropdown");
 
 dropdowns.forEach(dropdown => {
-
     const btn = dropdown.querySelector(".dropbtn");
 
     btn.addEventListener("click", (e) => {
-
         e.stopPropagation();
 
-        // закриваємо інші
         dropdowns.forEach(d => {
             if (d !== dropdown) {
                 d.classList.remove("active");
@@ -316,7 +300,6 @@ dropdowns.forEach(dropdown => {
     });
 });
 
-// клік поза
 document.addEventListener("click", () => {
     dropdowns.forEach(dropdown => {
         dropdown.classList.remove("active");
@@ -327,79 +310,97 @@ document.addEventListener("click", () => {
 
 const loginBtn = document.querySelector(".login-btn");
 
-if (loginBtn) {
+loginBtn.addEventListener("click", () => {
+    const email = document.querySelector("#loginModal input[type='email']").value.trim();
+    const password = document.querySelector("#loginModal input[type='password']").value;
 
-    loginBtn.addEventListener("click", () => {
-
-        const emailInput = document.querySelector("#loginModal input[type='email']");
-        const passwordInput = document.querySelector("#loginModal input[type='password']");
-
-        const email = emailInput.value.trim();
-        const password = passwordInput.value;
-
-        const users = JSON.parse(localStorage.getItem("users")) || [];
-
-        const foundUser = users.find(user => user.email === email);
-
-        // ❌ нема
-        if (!foundUser) {
+    fetch("login.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email, password }),
+        credentials: "include"
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.status === "not_found") {
             showToast("Акаунт не знайдено", "error");
             return;
         }
 
-        // ❌ пароль
-        if (foundUser.password !== password) {
+        if (data.status === "wrong_password") {
             showToast("Неправильний пароль", "error");
             return;
         }
 
-        // ✅ успіх
-        showToast("Вхід успішний");
-
-        localStorage.setItem("currentUser", JSON.stringify(foundUser));
-
-        const modal = document.getElementById("loginModal");
-        modal.classList.remove("show");
-        setTimeout(() => (modal.style.display = "none"), 300);
-
-        updateUI();
+        if (data.status === "success") {
+            showToast("Вхід успішний");
+            modal.classList.remove("show");
+            setTimeout(() => (modal.style.display = "none"), 300);
+            updateUI();
+        }
+    })
+    .catch(() => {
+        showToast("Сервер не відповідає ❌", "error");
     });
-}
+});
 
 // ================= UI =================
 
 function updateUI() {
+    fetch("check_auth.php", {
+        credentials: "include"
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.status === "no_auth") {
+            loginButton.style.display = "block";
+            userMenu.style.display = "none";
+            return;
+        }
 
-    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-
-    if (currentUser) {
         loginButton.style.display = "none";
         userMenu.style.display = "block";
-    } else {
-        loginButton.style.display = "block";
-        userMenu.style.display = "none";
-    }
+
+        document.getElementById("profileName").textContent = data.user.name;
+        document.getElementById("profileSurname").textContent = data.user.surname;
+        document.getElementById("profilePhone").textContent = data.user.phone;
+        document.getElementById("profileEmail").textContent = data.user.email;
+    });
 }
-
-// меню юзера
-avatar.addEventListener("click", (e) => {
-    e.stopPropagation();
-    userMenu.classList.toggle("active");
-});
-
-document.addEventListener("click", () => {
-    userMenu.classList.remove("active");
-});
 
 // ================= LOAD =================
 
 window.addEventListener("DOMContentLoaded", () => {
+    const profileBtn = document.querySelector(".profile-btn");
+
+    if (profileBtn) {
+        profileBtn.addEventListener("click", () => {
+            fetch("check_auth.php", {
+                credentials: "include"
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === "no_auth") {
+                    showToast("Користувач не знайдений", "error");
+                    return;
+                }
+
+                document.getElementById("profileName").textContent = data.user.name;
+                document.getElementById("profileSurname").textContent = data.user.surname;
+                document.getElementById("profilePhone").textContent = data.user.phone;
+                document.getElementById("profileEmail").textContent = data.user.email;
+
+                profileModal.style.display = "block";
+                setTimeout(() => profileModal.classList.add("show"), 10);
+            });
+        });
+    }
 
     items[0].click();
-
     image.classList.add("show");
     text.classList.add("show");
-
     updateUI();
 });
 
@@ -413,23 +414,24 @@ const profileClose = document.querySelector(".profile-close");
 
 // відкриття профілю
 profileBtn.addEventListener("click", () => {
+    fetch("check_auth.php", {
+        credentials: "include"
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.status === "no_auth") {
+            showToast("Користувач не знайдений", "error");
+            return;
+        }
 
-    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+        document.getElementById("profileName").textContent = data.user.name;
+        document.getElementById("profileSurname").textContent = data.user.surname;
+        document.getElementById("profilePhone").textContent = data.user.phone;
+        document.getElementById("profileEmail").textContent = data.user.email;
 
-    if (!currentUser) {
-        showToast("Користувач не знайдений", "error");
-        return;
-    }
-
-    // вставляємо дані
-    document.getElementById("profileName").textContent = currentUser.name;
-    document.getElementById("profileSurname").textContent = currentUser.surname;
-    document.getElementById("profilePhone").textContent = currentUser.phone;
-    document.getElementById("profileEmail").textContent = currentUser.email;
-
-    // показ
-    profileModal.style.display = "block";
-    setTimeout(() => profileModal.classList.add("show"), 10);
+        profileModal.style.display = "block";
+        setTimeout(() => profileModal.classList.add("show"), 10);
+    });
 });
 
 // закриття
@@ -440,12 +442,11 @@ profileClose.addEventListener("click", () => {
 
 // вихід
 logoutBtn.addEventListener("click", () => {
-
-    localStorage.removeItem("currentUser");
-
-    updateUI();
-
-    showToast("Ви вийшли з акаунту 👋");
+    fetch("logout.php")
+        .then(() => {
+            updateUI();
+            showToast("Ви вийшли 👋");
+        });
 });
 
 // ================= SCROLL =================
@@ -460,7 +461,6 @@ contactButtons.forEach(btn => {
     });
 });
 
-// FAQ
 document.querySelectorAll(".scroll-to-faq").forEach(btn => {
     btn.addEventListener("click", () => {
         document.getElementById("faq").scrollIntoView({
@@ -475,31 +475,23 @@ const items = document.querySelectorAll(".tv-item");
 const image = document.getElementById("mainImage");
 const text = document.getElementById("mainText");
 
-// кнопки всередині тексту
 text.addEventListener("click", (e) => {
-
     if (e.target.classList.contains("ka-btn")) {
         window.location.href = "https://www.foxtrot.com.ua/uk/portal-tehnika-dlia-kuhni.html";
     }
-
     if (e.target.classList.contains("lh-btn")) {
         window.location.href = "https://www.foxtrot.com.ua/uk/portal-krupnaya-bitovaya-tehnika.html";
     }
-
     if (e.target.classList.contains("lc-btn")) {
         window.location.href = "https://www.foxtrot.com.ua/uk/portal-stirka-glazhka.html";
     }
-
     if (e.target.classList.contains("tv-btn")) {
         window.location.href = "https://www.foxtrot.com.ua/uk/portal-televizori-audiotehnika.html";
     }
 });
 
-// перемикання блоків
 items.forEach((item, index) => {
-
     item.addEventListener("click", () => {
-
         items.forEach(i => i.classList.remove("active"));
         item.classList.add("active");
 
@@ -507,64 +499,63 @@ items.forEach((item, index) => {
         text.classList.add("fade");
 
         setTimeout(() => {
+            switch (index) {
+                case 0:
+                    image.src = "Foto/51c7a1ebebaebadaa6f4e9eb212cf60a.jpg";
+                    text.innerHTML = `
+                        <h3>Блендери та міксери</h3>
+                        <p>Готуйте смузі, супи та десерти швидко й легко. Вибір для будь-якої кухні.</p>
+                        <h3>Мікрохвильовки</h3>
+                        <p>Швидко, смачно, просто. Розігрівайте та готуйте страви за лічені хвилини.</p>
+                        <h3>Кавоварки</h3>
+                        <p>Аромат, що пробуджує. Насолоджуйтесь ідеальною кавою щодня, як у кав’ярні.</p>
+                        <button class="ka-btn">Детальніше</button>
+                    `;
+                    break;
 
-            if (index === 0) {
-                image.src = "Foto/51c7a1ebebaebadaa6f4e9eb212cf60a.jpg";
-                text.innerHTML = `
-                    <h3>Блендери та міксери</h3>
-                    <p>Готуйте смузі, супи та десерти швидко й легко. Вибір для будь-якої кухні.</p>
-                    <h3>Мікрохвильовки</h3>
-                    <p>Швидко, смачно, просто. Розігрівайте та готуйте страви за лічені хвилини.</p>
-                    <h3>Кавоварки</h3>
-                    <p>Аромат, що пробуджує. Насолоджуйтесь ідеальною кавою щодня, як у кав’ярні.</p>
-                    <button class="ka-btn">Детальніше</button>
-                `;
+                case 1:
+                    image.src = "Foto/756366331891397.jpg";
+                    text.innerHTML = `
+                        <h3>Холодильники</h3>
+                        <p>Зберігайте продукти свіжими довше. Різні моделі для будь-яких потреб.</p>
+                        <h3>Плити</h3>
+                        <p>Точність нагріву, легкість у приготуванні. Готуйте з натхненням і комфортом.</p>
+                        <h3>Посудомийки</h3>
+                        <p>Чистий посуд без зусиль. Економія часу й води — для вашого комфорту.</p>
+                        <button class="lh-btn">Детальніше</button>
+                    `;
+                    break;
+
+                case 2:
+                    image.src = "Foto/20890598_Bosch_PLC_Washing-machine_buying-guide_2400x1352.webp";
+                    text.innerHTML = `
+                        <h3>Пральні машини</h3>
+                        <p>Якісне прання без зайвих зусиль. Економія води та електроенергії.</p>
+                        <h3>Праски</h3>
+                        <p>Ідеальна гладкість без зусиль. Ваш одяг завжди бездоганний і свіжий.</p>
+                        <h3>Кондиціонери</h3>
+                        <p>Комфорт у будь-яку пору року. Свіже повітря й приємна прохолода вдома.</p>
+                        <h3>Очищувачі повітря</h3>
+                        <p>Дихайте на повні груди. Чисте, свіже повітря для здоров’я всієї родини.</p>
+                        <button class="lc-btn">Детальніше</button>
+                    `;
+                    break;
+
+                case 3:
+                    image.src = "Foto/1660319193-5547.jfif";
+                    text.innerHTML = `
+                        <h3>Смарт телевізори</h3>
+                        <p>Яскрава картинка, сучасні функції. Дивіться улюблені фільми з комфортом.</p>
+                        <h3>Проєктори</h3>
+                        <p>Великий екран, кіношна атмосфера. Перетворіть будь-яку стіну на домашній кінотеатр.</p>
+                        <h3>Аксесуари для домашнього кінотеатру</h3>
+                        <p>Звук, світло, зручність. Створіть справжній ефект присутності у власній вітальні.</p>
+                        <button class="tv-btn">Детальніше</button>
+                    `;
+                    break;
             }
-
-            if (index === 1) {
-                image.src = "Foto/756366331891397.jpg";
-                text.innerHTML = `
-                    <h3>Холодильники</h3>
-                    <p>Зберігайте продукти свіжими довше. Різні моделі для будь-яких потреб.</p>
-                    <h3>Плити</h3>
-                    <p>Точність нагріву, легкість у приготуванні. Готуйте з натхненням і комфортом.</p>
-                    <h3>Посудомийки</h3>
-                    <p>Чистий посуд без зусиль. Економія часу й води — для вашого комфорту.</p>
-                    <button class="lh-btn">Детальніше</button>
-                `;
-            }
-
-            if (index === 2) {
-                image.src = "Foto/20890598_Bosch_PLC_Washing-machine_buying-guide_2400x1352.webp";
-                text.innerHTML = `
-                    <h3>Пральні машини</h3>
-                    <p>Якісне прання без зайвих зусиль. Економія води та електроенергії.</p>
-                    <h3>Праски</h3>
-                    <p>Ідеальна гладкість без зусиль. Ваш одяг завжди бездоганний і свіжий.</p>
-                    <h3>Кондиціонери</h3>
-                    <p>Комфорт у будь-яку пору року. Свіже повітря й приємна прохолода вдома.</p>
-                    <h3>Очищувачі повітря</h3>
-                    <p>Дихайте на повні груди. Чисте, свіже повітря для здоров’я всієї родини.</p>
-                    <button class="lc-btn">Детальніше</button>
-                `;
-            }
-
-            if (index === 3) {
-                image.src = "Foto/1660319193-5547.jfif";
-                text.innerHTML = `
-                    <h3>Смарт телевізори</h3>
-                    <p>Яскрава картинка, сучасні функції. Дивіться улюблені фільми з комфортом.</p>
-                    <h3>Проєктори</h3>
-                    <p>Великий екран, кіношна атмосфера. Перетворіть будь-яку стіну на домашній кінотеатр.</p>
-                    <h3>Аксесуари для домашнього кінотеатру</h3>
-                    <p>Звук, світло, зручність. Створіть справжній ефект присутності у власній вітальні.</p>
-                    <button class="tv-btn">Детальніше</button>
-                `;
-            }
-
             image.classList.remove("fade");
             text.classList.remove("fade");
-
         }, 300);
     });
 });
@@ -577,6 +568,106 @@ contactForm.addEventListener("submit", function (e) {
 
     e.preventDefault();
 
+    const firstName = contactForm.querySelector("[name='first_name']").value.trim();
+    const lastName = contactForm.querySelector("[name='last_name']").value.trim();
+    const email = contactForm.querySelector("[name='email']").value.trim();
+    const phone = contactForm.querySelector("[name='phone']").value.trim();
+    const message = contactForm.querySelector("[name='message']").value.trim();
+
+    const firstNameError = document.getElementById("firstNameError");
+    const lastNameError = document.getElementById("lastNameError");
+    const emailError = document.getElementById("contactEmailError");
+    const phoneError = document.getElementById("contactPhoneError");
+    const messageError = document.getElementById("messageError");
+
+    // ховаємо всі
+    [firstNameError, lastNameError, emailError, phoneError, messageError]
+        .forEach(el => el.style.display = "none");
+
+    let valid = true;
+
+    // ===== ІМ'Я =====
+    const namePattern = /^[А-Яа-яІіЇїЄєҐґA-Za-z]+$/;
+
+    if (firstName === "") {
+        firstNameError.textContent = "Заповніть поле";
+        firstNameError.style.display = "block";
+        valid = false;
+    } 
+    else if (!namePattern.test(firstName)) {
+        firstNameError.textContent = "Тільки букви без пробілів";
+        firstNameError.style.display = "block";
+        valid = false;
+    }
+
+    // ===== ПРІЗВИЩЕ =====
+    if (lastName === "") {
+        lastNameError.textContent = "Заповніть поле";
+        lastNameError.style.display = "block";
+        valid = false;
+    } 
+    else if (!namePattern.test(lastName)) {
+        lastNameError.textContent = "Тільки букви без пробілів";
+        lastNameError.style.display = "block";
+        valid = false;
+    }
+
+    // ===== EMAIL (як у реєстрації) =====
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const hasCyrillic = /[а-яА-ЯёЁіІїЇєЄ]/;
+
+    if (email === "") {
+        emailError.textContent = "Заповніть поле";
+        valid = false;
+    } 
+    else if (hasCyrillic.test(email)) {
+        emailError.textContent = "Тільки латиниця";
+        valid = false;
+    } 
+    else if (!email.includes("@")) {
+        emailError.textContent = "Потрібен знак @";
+        valid = false;
+    } 
+    else if (!email.includes(".")) {
+        emailError.textContent = "Потрібен домен (.com)";
+        valid = false;
+    } 
+    else if (!emailPattern.test(email)) {
+        emailError.textContent = "Невірний формат";
+        valid = false;
+    }
+
+    if (!valid && emailError.textContent) {
+        emailError.style.display = "block";
+    }
+
+    // ===== PHONE (як у реєстрації) =====
+    if (phone === "") {
+        phoneError.textContent = "Заповніть поле";
+        phoneError.style.display = "block";
+        valid = false;
+    } 
+    else if (!/^[0-9]+$/.test(phone)) {
+        phoneError.textContent = "Тільки цифри";
+        phoneError.style.display = "block";
+        valid = false;
+    } 
+    else if (phone.length < 10) {
+        phoneError.textContent = "Мінімум 10 цифр";
+        phoneError.style.display = "block";
+        valid = false;
+    }
+
+    // ===== MESSAGE =====
+    if (message === "") {
+        messageError.textContent = "Введіть повідомлення";
+        messageError.style.display = "block";
+        valid = false;
+    }
+
+    if (!valid) return;
+
+    // якщо все ок
     const formData = new FormData(contactForm);
 
     fetch("send.php", {
@@ -585,7 +676,6 @@ contactForm.addEventListener("submit", function (e) {
     })
         .then(res => res.text())
         .then(data => {
-
             if (data === "success") {
                 showToast("Повідомлення відправлено ✅");
                 contactForm.reset();
