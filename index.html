@@ -6,6 +6,7 @@
 
 <title>ElectroWorld</title>
 
+<!-- Шрифт для сайту -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 
@@ -13,66 +14,74 @@
 
 <body>
 
-<header class="header">
-<!-- ЛОГО І НАВІГАЦІЯ -->
-<div class="header-left">
+<header class="header main-header" id="siteHeader">
 
-    <div class="logo">
+<!-- Верхня частина сайту -->
+<div class="header-left headerLeftBox">
+
+    <div class="logo site-logo" data-block="logo">
         <img src="Foto/Screenshot_2.png" alt="logo">
         ElectroWorld
     </div>
 
-    <nav class="nav">
+    <nav class="nav main-nav" data-menu="top">
+
         <div class="dropdown services-dropdown">
-    <button class="dropbtn">Послуги ▾</button>
+            <button class="dropbtn servicesBtn">Послуги ▾</button>
 
-    <div class="mega-menu">
-        <div class="mega-column">
-            <h4>ТЕХНІКА ДЛЯ КУХНІ</h4>
-            <a href="https://www.foxtrot.com.ua/uk/portal-krupnaya-bitovaya-tehnika.html"><b>Велика побутова</b><br><span>Холодильники, плити...</span></a>
-            <a href="https://www.foxtrot.com.ua/uk/portal-stirka-glazhka.html"><b>Прання та прасування</b><br><span>Пральні машини...</span></a>
-            <a href="https://www.foxtrot.com.ua/uk/portal-klimaticheskaya-tehnika.html"><b>Кліматична техніка</b><br><span>Кондиціонери...</span></a>
+            <!-- Меню з категоріями-->
+            <div class="mega-menu">
+
+                <div class="mega-column menu-col-kitchen">
+                    <h4>ТЕХНІКА ДЛЯ КУХНІ</h4>
+                    <a href="https://www.foxtrot.com.ua/uk/portal-krupnaya-bitovaya-tehnika.html"><b>Велика побутова</b><br><span>Холодильники, плити...</span></a>
+                    <a href="https://www.foxtrot.com.ua/uk/portal-stirka-glazhka.html"><b>Прання та прасування</b><br><span>Пральні машини...</span></a>
+                    <a href="https://www.foxtrot.com.ua/uk/portal-klimaticheskaya-tehnika.html"><b>Кліматична техніка</b><br><span>Кондиціонери...</span></a>
+                </div>
+
+                <div class="mega-column menu-col-tv">
+                    <h4>ТЕЛЕВІЗОРИ</h4>
+                    <a href="https://www.foxtrot.com.ua/uk/shop/led_televizory.html"><b>Смарт телевізори</b><br><span>Сучасні моделі...</span></a>
+                    <a href="https://www.foxtrot.com.ua/uk/portal-proektori.html"><b>Проектори</b><br><span>Якісне зображення...</span></a>
+                    <a href="https://www.foxtrot.com.ua/uk/portal-aksessuari-k-televizoram.html"><b>Аксесуари</b><br><span>Кабелі, пульти...</span></a>
+                </div>
+
+                <div class="mega-column menu-col-more">
+                    <h4>ПОРТФОЛІО</h4>
+                    <a href="#"><b>Наші роботи</b></a>
+                    <a href="#reviews"><b>Відгуки</b></a>
+                    <a href="#faq"><b>Контакти</b></a>
+                </div>
+
+                <div class="mega-banner promo-banner">
+                    <h3>Техніка зі знижкою для дому</h3>
+                    <p>Обирайте вигідно: акційні товари для вашого комфорту.</p>
+                    <a href="https://www.foxtrot.com.ua/uk/actions?active=active" class="details-link">Детальніше →</a>
+                </div>
+
+            </div>
         </div>
 
-        <div class="mega-column">
-            <h4>ТЕЛЕВІЗОРИ</h4>
-            <a href="https://www.foxtrot.com.ua/uk/shop/led_televizory.html"><b>Смарт телевізори</b><br><span>Сучасні моделі...</span></a>
-            <a href="https://www.foxtrot.com.ua/uk/portal-proektori.html"><b>Проектори</b><br><span>Якісне зображення...</span></a>
-            <a href="https://www.foxtrot.com.ua/uk/portal-aksessuari-k-televizoram.html"><b>Аксесуари</b><br><span>Кабелі, пульти...</span></a>
-        </div>
-
-        <div class="mega-column">
-            <h4>ПОРТФОЛІО</h4>
-            <a href="#"><b>Наші роботи</b></a>
-            <a href="#reviews"><b>Відгуки</b></a>
-            <a href="#faq"><b>Контакти</b></a>
-        </div>
-
-        <div class="mega-banner">
-            <h3>Техніка зі знижкою для дому</h3>
-            <p>Обирайте вигідно: акційні товари для вашого комфорту.</p>
-            <a href="https://www.foxtrot.com.ua/uk/actions?active=active" class="details-link">Детальніше →</a>
-        </div>
-    </div>
-</div>
         <a href="https://www.foxtrot.com.ua/?srsltid=AfmBOopWp3CTsNCzo9FtaHEYDHd03ZEJflrhXd50_uHi7NRnjRhDNsdk">Головна</a>
         <a href="https://rozetka.com.ua/ua/pages/about/">Про нас</a>
-        <div class="dropdown">
-    <button class="dropbtn">Ще ▾</button>
 
-    <div class="dropdown-content">
-        <button class="scroll-to-faq">Часті питання</button>
-        <button class="scroll-to-contact">Зв'язок</button>
-    </div>
-</div>
+        <div class="dropdown extra-menu">
+            <button class="dropbtn moreBtn">Ще ▾</button>
+
+            <div class="dropdown-content small-dropdown">
+                <button class="scroll-to-faq">Часті питання</button>
+                <button class="scroll-to-contact">Зв'язок</button>
+            </div>
+        </div>
+
     </nav>
 
 </div>
 
-<!-- ЛОГІН МОДАЛЬНЕ ВІКНО -->
-<button class="login-button">Увійти</button>
+<!-- Кнопка входу -->
+<button class="login-button loginBtn" data-action="open-login">Увійти</button>
 
-<div class="user-menu">
+<div class="user-menu userMenuBox" data-user-menu="hidden">
     <div class="user-avatar">
         <img src="Foto/avatar.png" alt="avatar">
     </div>
@@ -83,52 +92,53 @@
     </div>
 </div>
 
-<div class="modal" id="loginModal">
-  <div class="modal-content">
+<!-- Вікно входу -->
+<div class="modal login-modal" id="loginModal">
+  <div class="modal-content login-content">
     <span class="close">&times;</span>
     
     <h2>Вхід</h2>
     
-    <input type="email" placeholder="Email">
-    <input type="password" placeholder="Пароль">
+    <input type="email" placeholder="Email" autocomplete="email" data-field="loginEmail">
+    <input type="password" placeholder="Пароль" autocomplete="current-password" data-field="loginPass">
     
     <button type="button" class="register-btn register-open">Реєстрація</button>
     <button class="login-btn">Увійти</button>
   </div>
 </div>
 
-<!-- РЕЄСТРАЦІЯ МОДАЛЬНЕ ВІКНО -->
-<div id="registerModal" class="modal">
-  <div class="modal-content">
+<!-- Реєстрація користувача -->
+<div id="registerModal" class="modal register-modal">
+  <div class="modal-content register-content">
     <span class="close register-close">&times;</span>
 
     <h2>Реєстрація</h2>
 
-    <input id="name" type="text" placeholder="Введіть ваше ім’я">
+    <input id="name" type="text" placeholder="Введіть ваше ім’я" autocomplete="given-name">
     <div id="nameError" class="error"></div>
 
-    <input id="surname" type="text" placeholder="Введіть ваше прізвище">
+    <input id="surname" type="text" placeholder="Введіть ваше прізвище" autocomplete="family-name">
     <div id="surnameError" class="error"></div>
 
-    <input id="phone" type="tel" placeholder="Введіть номер телефону">
+    <input id="phone" type="tel" placeholder="Введіть номер телефону" maxlength="20" autocomplete="tel">
     <div id="phoneError" class="error"></div>
 
-    <input id="email" type="email" placeholder="Введіть вашу електронну пошту">
+    <input id="email" type="email" placeholder="Введіть вашу електронну пошту" autocomplete="email">
     <div id="emailError" class="error"></div>
 
-    <input id="password" type="password" placeholder="Створіть пароль">
+    <input id="password" type="password" placeholder="Створіть пароль" autocomplete="new-password">
     <div id="passwordError" class="error"></div>
 
-    <input id="confirmPassword" type="password" placeholder="Підтвердіть пароль">
+    <input id="confirmPassword" type="password" placeholder="Підтвердіть пароль" autocomplete="new-password">
     <div id="confirmError" class="error"></div>
 
     <button type="button" class="register-btn register-submit">Зареєструватись</button>
   </div>
 </div>
 
-<!-- МОДАЛЬНЕ ВІКНО ПРОФІЛЮ -->
-<div id="profileModal" class="modal">
-  <div class="modal-content">
+<!-- Профіль користувача -->
+<div id="profileModal" class="modal profile-modal">
+  <div class="modal-content profile-content">
     <span class="close profile-close">&times;</span>
 
     <h2>Мій профіль</h2>
@@ -141,8 +151,7 @@
 </div>
 
 </header>
-
-<section class="hero">
+<section class="hero hero-main" id="heroBlock">
 
 <h1>
 Техніка для<br>
@@ -153,31 +162,32 @@
 Великий вибір побутової техніки для кухні, дому та розваг. Знижки, новинки, швидка доставка. Обирайте зручно та комфортно разом з нами. Перегляньте наші пропозиції та знайдіть ідеальний товар для себе.
 </p>
 
-<div class="hero-buttons">
-<button class="btn-primary">Дивитись все</button>
-<button class="btn-outline scroll-to-contact">Зв'язатися</button>
+<div class="hero-buttons heroBtns">
+<button class="btn-primary mainHeroBtn">Дивитись все</button>
+<button class="btn-outline scroll-to-contact contactHeroBtn">Зв'язатися</button>
 </div>
 
-<div class="showcase">
+<!-- Картинки на головному екрані -->
+<div class="showcase hero-showcase" data-block="hero-images">
 
-    <div class="showcase-side left">
-        <img src="Foto/zachem-uvlazhnyat-vozduh-v-kvartire.jpg">
+    <div class="showcase-side left image-left">
+        <img src="Foto/zachem-uvlazhnyat-vozduh-v-kvartire.jpg" alt="">
     </div>
 
-    <div class="showcase-main">
-        <img src="Foto/800_0_1654537558-9778.jpg">
+    <div class="showcase-main image-center">
+        <img src="Foto/800_0_1654537558-9778.jpg" alt="">
     </div>
 
-    <div class="showcase-side right">
-        <img src="Foto/electronica-3-min.jpg">
+    <div class="showcase-side right image-right">
+        <img src="Foto/electronica-3-min.jpg" alt="">
     </div>
 
 </div>
 
 </section>
 
-<!-- ФУНКЦІЇ -->
-<section class="features">
+<!-- Блок з основними категоріями/перевагами -->
+<section class="features features-block" id="featuresBlock">
 
 <h2>Техніка для сучасного життя</h2>
 
@@ -185,24 +195,24 @@
 Вибирайте надійну техніку для дому, кухні та розваг.
 </p>
 
-<div class="cards">
+<div class="cards featureCards">
 
-<div class="card kitchen">
+<div class="card kitchen kitchenCard" data-card="kitchen">
 <h3>Кухонна техніка</h3>
 <p>Все для приготування: блендери, мікрохвильовки, мультиварки. Легко готувати, просто доглядати, економія часу щодня.</p>
 </div>
 
-<div class="card laundry">
+<div class="card laundry laundryCard" data-card="laundry">
 <h3>Прання та клімат</h3>
 <p>Пральні машини, праски, кліматична техніка для вашого комфорту. Чистота та затишок у кожній кімнаті.</p>
 </div>
 
-<div class="card tv">
+<div class="card tv tvCard" data-card="tv">
 <h3>Телевізори й проектори</h3>
 <p>Яскраве зображення та якісний звук для домашніх розваг. Вибирайте моделі для всіх родин.</p>
 </div>
 
-<div class="card big-tech">
+<div class="card big-tech bigTechCard" data-card="big-tech">
 <h3>Велика побутова</h3>
 <p>Надійна техніка для дому: холодильники, плити, посудомийки. Зручність та довговічність у кожній деталі.</p>
 </div>
@@ -211,24 +221,24 @@
 
 </section>
 
-<!-- КАТЕГОРІЇ ТЕХНІКИ -->
-<section class="tv-section">
+<!-- Категорії техніки -->
+<section class="tv-section category-section" id="categoryBlock">
 
 <p class="small-title">КАТЕГОРІЇ ТЕХНІКИ</p>
 
 <h2>Техніка для кожного дому</h2>
 
-<p class="subtitle">
+<p class="subtitle categorySubtitle">
 Оберіть потрібну категорію техніки для кухні, дому чи розваг. Знайдіть усе для комфорту, затишку та сучасного життя. Легко обирайте потрібне — швидко, зручно, вигідно.
 </p>
 
-<div class="tv-content">
+<div class="tv-content category-content">
 
-<div class="tv-image">
-<img id="mainImage" src="Foto/1660319193-5547.jfif">
+<div class="tv-image category-image">
+<img id="mainImage" src="Foto/1660319193-5547.jfif" alt="">
 </div>
 
-<div class="tv-info" id="mainText">
+<div class="tv-info category-info" id="mainText">
 
 <h3>Смарт телевізори</h3>
 <p>Яскрава картинка, сучасні функції. Дивіться улюблені фільми з комфортом.</p>
@@ -239,30 +249,30 @@
 <h3>Аксесуари для домашнього кінотеатру</h3>
 <p>Звук, світло, зручність. Створіть ефект присутності у власній вітальні.</p>
 
-<button class="tv-btn">Детальніше</button>
+<button class="tv-btn categoryBtn">Детальніше</button>
 
 </div>
 
 </div>
 
-<div class="tv-bottom">
+<div class="tv-bottom category-tabs" data-tabs="tech">
 
-    <div class="tv-item active">
+    <div class="tv-item active" data-tab="kitchen">
         <h4>Кухонна техніка</h4>
         <p>Все для приготування їжі та напоїв: блендери, мікрохвильовки, кавоварки та інше.</p>
     </div>
 
-    <div class="tv-item">
+    <div class="tv-item" data-tab="big-tech">
         <h4>Велика побутова</h4>
         <p>Холодильники, плити, посудомийки — надійна техніка для вашого дому.</p>
     </div>
 
-    <div class="tv-item">
+    <div class="tv-item" data-tab="laundry">
         <h4>Прання та клімат</h4>
         <p>Пральні машини, праски, кондиціонери та очищувачі повітря.</p>
     </div>
 
-    <div class="tv-item">
+    <div class="tv-item" data-tab="tv-projectors">
         <h4>Телевізори й проектори</h4>
         <p>Сучасні телевізори, проєктори та аксесуари для домашнього кінотеатру.</p>
     </div>
@@ -270,19 +280,18 @@
 </div>
 
 </section>
+<!-- Блок з акціями -->
+<section class="sale sale-section" id="saleBlock">
 
-<!-- РОЗПРОДАЖ -->
-<section class="sale">
+    <div class="sale-card saleCardBox">
 
-    <div class="sale-card">
+        <div class="sale-content saleContentWrap">
 
-        <div class="sale-content">
-
-            <div class="sale-image">
-                <img src="Foto/68f2219f5330c4e93eed452c_510cc28f-abd3-48d8-995d-e4a4adc8d116.avif">
+            <div class="sale-image saleImgBox" data-block="sale-img">
+                <img src="Foto/68f2219f5330c4e93eed452c_510cc28f-abd3-48d8-995d-e4a4adc8d116.avif" alt="">
             </div>
 
-            <div class="sale-text">
+            <div class="sale-text saleTextBox">
 
                 <h2>Знижки на техніку вже тут</h2>
 
@@ -292,7 +301,7 @@
                     <li>Підтримка клієнтів цілодобово</li>
                 </ul>
 
-                <button class="sale-btn" >Купити зараз</button>
+                <button class="sale-btn saleBtnMain">Купити зараз</button>
 
             </div>
 
@@ -302,24 +311,24 @@
 
 </section>
 
-<!-- ВІДГУКИ -->
-<section class="reviews" id="reviews">
+<!-- Відгуки клієнтів -->
+<section class="reviews reviews-section" id="reviews">
 
 <p class="reviews-small">ВІДГУКИ КЛІЄНТІВ</p>
 
-<div class="reviews-header">
+<div class="reviews-header reviewsHead">
 <h2>Довіряють нашому сервісу</h2>
 <p>
 Ми цінуємо кожного покупця. Ось що говорять наші клієнти про якість нашої техніки та обслуговування.
 </p>
 </div>
 
-<div class="reviews-cards">
+<div class="reviews-cards reviewsCardsBox">
 
-<!-- Відгук 1 -->
-<div class="review-card">
-<div class="avatar">
-    <img src="Foto/149452.png">
+<!-- Перший відгук -->
+<div class="review-card reviewCardItem" data-review="1">
+<div class="avatar reviewAvatar">
+    <img src="Foto/149452.png" alt="">
 </div>
 <h4>Артем Савченко</h4>
 <p>
@@ -327,10 +336,10 @@
 </p>
 </div>
 
-<!-- Відгук 2 -->
-<div class="review-card">
-<div class="avatar">
-    <img src="Foto/149452.png">
+<!-- Другий відгук -->
+<div class="review-card reviewCardItem" data-review="2">
+<div class="avatar reviewAvatar">
+    <img src="Foto/149452.png" alt="">
 </div>
 <h4>Вікторія Литвин</h4>
 <p>
@@ -342,27 +351,27 @@
 
 </section>
 
-<!-- ТОВАРИ -->
-<section class="products">
+<!-- Блок товарів -->
+<section class="products products-section" id="productsBlock">
 
 <h2>Новинки та популярне зараз</h2>
 
-<div class="products-cards">
+<div class="products-cards productsCardsWrap">
 
-<div class="product-card">
-<img src="Foto/top-5-smartfoniv-z-najkrashchym-pryjomom-sygnalu-u-2025-rotsi-1-8-prod_xl.jpg">
+<div class="product-card productItem" data-product="phones">
+<img src="Foto/top-5-smartfoniv-z-najkrashchym-pryjomom-sygnalu-u-2025-rotsi-1-8-prod_xl.jpg" alt="">
 <h3>Телефони</h3>
 <p>Будь на зв'язку завжди — обери смартфон, що підходить саме тобі.</p>
 </div>
 
-<div class="product-card">
-<img src="Foto/controller-gruppenbild-2240x1260.jpg">
+<div class="product-card productItem" data-product="gaming">
+<img src="Foto/controller-gruppenbild-2240x1260.jpg" alt="">
 <h3>Для геймерів</h3>
 <p>Відчуй справжній драйв гри — техніка, що піднімає рівень твого геймінгу.</p>
 </div>
 
-<div class="product-card">
-<img src="Foto/laptopvsdesktop-780x439.jpg">
+<div class="product-card productItem" data-product="pc">
+<img src="Foto/laptopvsdesktop-780x439.jpg" alt="">
 <h3>Ноутбуки, ПК, планшети</h3>
 <p>Працюй, твори, розважайся — потужність для будь-яких завдань.</p>
 </div>
@@ -370,80 +379,82 @@
 </div>
 
 </section>
-
-<!-- ЧАСТІ ПИТАННЯ -->
-<section class="faq" id="faq">
+<!-- Блок з питаннями -->
+<section class="faq faq-section" id="faq">
 
 <p class="faq-small">ЧАСТІ ПИТАННЯ</p>
 
 <h2>Відповіді на ваші питання</h2>
 
-<p class="faq-subtitle">
+<p class="faq-subtitle faqText">
 Тут зібрані найпоширеніші питання про наші товари, оплату, доставку та гарантію.
 Якщо не знайшли відповідь — пишіть нам, і ми допоможемо.
 </p>
 
-<div class="faq-list">
+<div class="faq-list faqListWrap">
 
-<div class="faq-item">
+<div class="faq-item faqCard" data-faq="1">
 <h3>Як оформити замовлення?</h3>
 <p>Оберіть товар, додайте в кошик і натисніть «Купити». Далі заповніть дані для доставки та підтвердіть замовлення.</p>
 </div>
 
-<div class="faq-item">
+<div class="faq-item faqCard" data-faq="2">
 <h3>Які способи оплати доступні?</h3>
 <p>Можна оплатити карткою онлайн, готівкою при отриманні або через банківський переказ. Виберіть зручний для вас спосіб.</p>
 </div>
 
-<div class="faq-item">
+<div class="faq-item faqCard" data-faq="3">
 <h3>Як працює доставка?</h3>
 <p>Доставляємо по всій Україні. Термін доставки — 1–3 дні. Ви можете обрати кур’єра або самовивіз із нашого магазину.</p>
 </div>
 
-<div class="faq-item">
+<div class="faq-item faqCard" data-faq="4">
 <h3>Чи є гарантія на техніку?</h3>
 <p>На всю техніку діє офіційна гарантія від виробника. Деталі гарантії вказані в описі кожного товару.</p>
 </div>
 
 </div>
 
-<a href="#" class="faq-link">Задати питання →</a>
+<a href="#" class="faq-link faqBtn">Задати питання →</a>
 
 </section>
 
-<!-- КОНТАКТИ -->
-<section class="contact" id="contact">
+<!-- Форма зв'язку -->
+<section class="contact contact-section" id="contact">
 
 <h2>Зв’яжіться з нами</h2>
+
 <p class="contact-subtitle">
 Є питання? Напишіть нам — допоможемо швидко та просто.
 </p>
 
-<div class="contact-box">
+<div class="contact-box contactWrap">
 
-<form class="contact-form" action="send.php" method="POST" novalidate>
+<form class="contact-form mainContactForm" action="send.php" method="POST" novalidate>
 
-<div class="row">
+<div class="row formRow">
+
     <div style="flex:1">
-        <input type="text" name="first_name" placeholder="First name">
+        <input type="text" name="first_name" placeholder="First name" autocomplete="given-name">
         <div class="error" id="firstNameError"></div>
     </div>
 
     <div style="flex:1">
-        <input type="text" name="last_name" placeholder="Last name">
+        <input type="text" name="last_name" placeholder="Last name" autocomplete="family-name">
         <div class="error" id="lastNameError"></div>
     </div>
+
 </div>
 
-<div class="row">
+<div class="row formRow">
 
     <div style="flex:1">
-        <input type="email" name="email" placeholder="email@website.com">
+        <input type="email" name="email" placeholder="email@website.com" autocomplete="email">
         <div class="error" id="contactEmailError"></div>
     </div>
 
     <div style="flex:1">
-        <input type="text" name="phone" placeholder="1 (555) 000-0000">
+        <input type="text" name="phone" placeholder="1 (555) 000-0000" maxlength="20" autocomplete="tel">
         <div class="error" id="contactPhoneError"></div>
     </div>
 
@@ -451,22 +462,24 @@
 
 <p class="role-title">ВАША РОЛЬ</p>
 
-<div class="roles">
+<div class="roles roleSelect">
+
 <label><input type="radio" name="role" value="Покупець"> Покупець</label>
 <label><input type="radio" name="role" value="Партнер"> Партнер</label>
 <label><input type="radio" name="role" value="Постачальник"> Постачальник</label>
 <label><input type="radio" name="role" value="Інше"> Інше</label>
+
 </div>
 
 <textarea name="message" placeholder="Type your message..." required></textarea>
 <div class="error" id="messageError"></div>
 
-<button type="submit" class="contact-btn">Send message</button>
+<button type="submit" class="contact-btn sendBtnMain">Send message</button>
 
 </form>
 
-<!-- Права частина -->
-<div class="contact-info">
+<!-- Права колонка з контактами -->
+<div class="contact-info infoBlock">
 
 <h3>Контактна інформація</h3>
 
@@ -480,19 +493,21 @@
 
 </div>
 </section>
-<!-- ФУТЕР -->
-<footer class="footer">
 
-<div class="footer-container">
+<!-- Низ сайту -->
+<footer class="footer mainFooter">
 
-<div class="footer-logo">
+<div class="footer-container footerWrap">
+
+<div class="footer-logo footerBrand">
 <div class="logo-box"></div>
+
 <h3>ELECTROWORLD</h3>
 
 <button class="footer-btn scroll-to-contact">Зв'язатися</button>
 </div>
 
-<div class="footer-links">
+<div class="footer-links footerNav">
 
 <div>
 <p class="footer-title">Категорії</p>
@@ -534,12 +549,11 @@
 
 </div>
 
-<div class="footer-bottom">
+<div class="footer-bottom footerBottomLine">
 
 <p>Всі права захищені © 2026 ElectroWorld</p>
 
-
-<div class="footer-policy">
+<div class="footer-policy footerPolicyLinks">
 <a href="https://rozetka.com.ua/ua/pages/legal_terms/">Умови</a>
 <a href="https://rozetka.com.ua/ua/pages/privacy/">Політика</a>
 <a href="https://rozetka.com.ua/ua/contacts/">Підтримка</a>

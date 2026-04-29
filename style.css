@@ -1,6 +1,6 @@
-/* ================= СТИЛІ ДЛЯ САЙТУ ================= */
+/* Базові стилі для модалок, логіну і профілю */
 
-/* ===== КНОПКА ЛОГІНУ ===== */
+/* Кнопка входу у шапці */
 .login-button {
     background: #2f63ff;
     color: white;
@@ -12,30 +12,36 @@
     font-size: 16px;
 }
 
-/* ===== МОДАЛЬНЕ ВІКНО ===== */
+/* Темний фон модального вікна */
 .modal {
     display: none;
     position: fixed;
     z-index: 1000;
+
     left: 0;
     top: 0;
+
     width: 100%;
     height: 100%;
+
     background: rgba(0, 0, 0, 0.5);
 }
 
-/* Вміст */
+/* Сама карточка всередині модалки */
 .modal-content {
     background: white;
     padding: 30px;
+
     width: 500px;
     max-width: 90%;
+
     border-radius: 16px;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
 
     position: absolute;
     top: 50%;
     left: 50%;
+
     opacity: 0;
     transform: translate(-50%, -60%);
     transition: 0.3s;
@@ -55,18 +61,18 @@
     margin-top: 10px;
 }
 
-/* Показ */
+/* Показ модалки після додавання класу show */
 .modal.show .modal-content {
     opacity: 1;
     transform: translate(-50%, -50%);
 }
 
-/* ===== ІНШЕ ===== */
+/* Лінк у чорному банері */
 .details-link {
     color: white !important;
 }
 
-/* ===== INPUT ===== */
+/* Поля у вікнах входу/реєстрації */
 .modal-content input {
     width: 100%;
     padding: 10px;
@@ -81,7 +87,7 @@
     border-bottom: 2px solid #3b5bdb;
 }
 
-/* ===== КНОПКИ ===== */
+/* Кнопки в модальних вікнах */
 .register-btn,
 .login-btn {
     width: 100%;
@@ -105,7 +111,7 @@
     color: white;
 }
 
-/* ===== ПОВІДОМЛЕННЯ ===== */
+/* Помилки під полями */
 .error {
     color: red;
     font-size: 13px;
@@ -113,6 +119,7 @@
     display: none;
 }
 
+/* Повідомлення після дії */
 .success-toast {
     position: fixed;
     top: 20px;
@@ -141,19 +148,21 @@
     border-left: 5px solid #ff3b3b;
 }
 
-/* ===== CLOSE ===== */
+/* Хррестик закриття */
 .close {
     position: absolute;
     top: 10px;
     right: 15px;
+
     font-size: 22px;
     cursor: pointer;
 }
 
-/* ===== USER MENU ===== */
+/* Меню користувача після входу */
 .user-avatar img {
     width: 40px;
     height: 40px;
+
     border-radius: 50%;
     cursor: pointer;
 }
@@ -204,8 +213,7 @@
     display: flex;
 }
 
-/* ================= SHOWCASE ================= */
-
+/* Великий блок з трьома картинками на головному екрані */
 .showcase {
     position: relative;
     width: 100%;
@@ -219,7 +227,7 @@
     overflow: visible;
 }
 
-/* Центральне зображення */
+/* Головна картинка по центру */
 .showcase-main {
     width: 1150px;
     z-index: 2;
@@ -228,11 +236,12 @@
 .showcase-main img {
     width: 100%;
     height: 900px;
+
     object-fit: center;
     border-radius: 16px;
 }
 
-/* Бокові зображення */
+/* Бокові картинки */
 .showcase-side {
     position: absolute;
     top: 0;
@@ -243,7 +252,7 @@
     opacity: 1;
 }
 
-/* Ліва */
+/* Ліва бокова картинка */
 .showcase-side.left {
     left: -330px;
 }
@@ -251,12 +260,14 @@
 .showcase-side.left img {
     width: 140%;
     height: 500px;
+
     object-fit: cover;
     object-position: right;
+
     border-radius: 16px;
 }
 
-/* Права */
+/* Права бокова картинка */
 .showcase-side.right {
     right: -210px;
 }
@@ -264,19 +275,23 @@
 .showcase-side.right img {
     width: 140%;
     height: 500px;
+
     object-fit: cover;
     object-position: left;
+
     border-radius: 16px;
 }
 
-/* Затемнення */
+/* Залишив під затемнення по краях, якщо треба буде доробити */
 .showcase::before,
 .showcase::after {
     content: "";
     position: absolute;
     top: 0;
+
     width: 200px;
     height: 100%;
+
     z-index: 3;
 }
 
@@ -290,8 +305,8 @@
     background: linear-gradient(to left, transparent);
 }
 
-/* ================= BASE ================= */
 
+/* Загальні налаштування сторінки */
 * {
     margin: 0;
     padding: 0;
@@ -304,13 +319,14 @@ html {
 
 body {
     overflow-x: hidden;
+
     font-family: 'Inter', sans-serif;
     background: #efeeeb;
     color: #111;
 }
 
-/* ================= HEADER ================= */
 
+/* Шапка сайту */
 .header {
     display: flex;
     justify-content: space-between;
@@ -326,7 +342,7 @@ body {
     gap: 40px;
 }
 
-/* Логотип */
+/* Логотип у шапці */
 .logo {
     display: flex;
     align-items: center;
@@ -336,15 +352,17 @@ body {
     font-size: 18px;
 }
 
+/* Чорний квадратик у футері/логотипі */
 .logo-box {
     width: 32px;
     height: 32px;
+
     background: black;
     border-radius: 8px;
 }
 
-/* ================= NAV ================= */
 
+/* Навігація зверху */
 .nav {
     display: flex;
     align-items: center;
@@ -366,8 +384,8 @@ body {
     font-family: inherit;
 }
 
-/* ===== SERVICES DROPDOWN ===== */
 
+/* Велике меню послуг */
 .services-dropdown {
     position: relative;
 }
@@ -394,11 +412,12 @@ body {
     display: flex;
 }
 
-/* Колонки */
+/* Колонки у великому меню */
 .mega-column {
     display: flex;
     flex-direction: column;
     gap: 15px;
+
     width: 240px;
 }
 
@@ -419,7 +438,7 @@ body {
     color: #666;
 }
 
-/* Банер */
+/* Чорний банер у dropdown */
 .mega-banner {
     width: 300px;
     padding: 40px;
@@ -446,12 +465,13 @@ body {
     background: none;
     border: none;
     color: #fff;
+
     cursor: pointer;
     text-align: left;
 }
 
-/* ===== DROPDOWN ===== */
 
+/* Звичайні випадаючі меню */
 .dropdown {
     position: relative;
 }
@@ -522,8 +542,7 @@ body {
     display: flex;
 }
 
-/* ================= HERO ================= */
-
+/* Перший великий блок сторінки */
 .hero {
     text-align: center;
     padding: 80px 20px 60px;
@@ -544,7 +563,7 @@ body {
     line-height: 1.6;
 }
 
-/* Кнопки */
+/* Кнопки під головним текстом */
 .hero-buttons {
     margin-top: 30px;
 
@@ -579,7 +598,7 @@ body {
     cursor: pointer;
 }
 
-/* Зображення */
+/* Старий блок під одну картинку, залишив на випадок якщо знадобиться */
 .hero-image {
     max-width: 1100px;
     margin: 50px auto;
@@ -590,8 +609,8 @@ body {
     border-radius: 16px;
 }
 
-/* ================= FEATURES ================= */
 
+/* Блок з перевагами */
 .features {
     padding: 80px 20px;
     text-align: center;
@@ -607,8 +626,8 @@ body {
     margin-bottom: 50px;
 }
 
-/* ================= CARDS ================= */
 
+/* Сітка карток */
 .cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -642,7 +661,7 @@ body {
     font-size: 15px;
 }
 
-/* Розміри карточок */
+/* Різний розмір карток у сітці */
 .kitchen {
     grid-column: span 2;
 }
@@ -656,8 +675,8 @@ body {
     grid-column: span 2;
 }
 
-/* ================= ADAPTIVE ================= */
 
+/* Адаптив для першого блоку і карток */
 @media (max-width: 768px) {
 
     .hero h1 {
@@ -675,8 +694,7 @@ body {
     }
 }
 
-/* ================= TV SECTION ================= */
-
+/* Блок з категоріями техніки */
 .tv-section {
     padding: 80px 20px;
     background: #f3f3f3;
@@ -702,7 +720,7 @@ body {
     color: #555;
 }
 
-/* Контент */
+/* Основна частина: картинка + текст */
 .tv-content {
     display: grid;
     grid-template-columns: 2fr 1fr;
@@ -712,10 +730,11 @@ body {
     margin: auto;
 }
 
-/* Зображення */
+/* Картинка категорії */
 .tv-image {
     width: 100%;
     aspect-ratio: 16 / 9;
+
     overflow: hidden;
     border-radius: 16px;
 }
@@ -726,7 +745,7 @@ body {
     object-fit: cover;
 }
 
-/* Інфо */
+/* Текст справа */
 .tv-info {
     background: #efeeeb;
     padding: 30px;
@@ -743,8 +762,7 @@ body {
     line-height: 1.6;
 }
 
-/* ================= BUTTONS ================= */
-
+/* Кнопки всередині категорій */
 .ka-btn,
 .lh-btn,
 .lc-btn,
@@ -761,8 +779,7 @@ body {
     cursor: pointer;
 }
 
-/* ================= TV ITEMS ================= */
-
+/* Нижні перемикачі категорій */
 .tv-bottom {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -795,7 +812,7 @@ body {
     line-height: 1.4;
 }
 
-/* Лінія */
+/* Лінія зверху кожної категорії */
 .tv-item::before {
     content: "";
     position: absolute;
@@ -810,12 +827,10 @@ body {
     transition: 0.3s;
 }
 
-/* Hover */
 .tv-item:hover {
     opacity: 0.8;
 }
 
-/* Active */
 .tv-item.active {
     opacity: 1;
 }
@@ -824,8 +839,7 @@ body {
     background: #000;
 }
 
-/* ================= ADAPTIVE ================= */
-
+/* Адаптив категорій */
 @media (max-width: 768px) {
 
     .tv-content {
@@ -837,15 +851,15 @@ body {
     }
 }
 
-/* ================= SALE ================= */
 
+/* Блок з акцією */
 .sale {
     position: relative;
     padding: 130px 20px;
     margin-bottom: 0;
 }
 
-/* Фон */
+/* Фон акційного блоку */
 .sale::before {
     content: "";
     position: absolute;
@@ -856,7 +870,7 @@ body {
     z-index: 0;
 }
 
-/* Карточка */
+/* Світла картка поверх фону */
 .sale-card {
     position: relative;
     z-index: 1;
@@ -873,20 +887,19 @@ body {
     border-radius: 20px;
 }
 
-/* Контент */
+/* Картинка + текст в одному рядку */
 .sale-content {
     display: flex;
     align-items: center;
     gap: 40px;
 }
 
-/* Зображення */
 .sale-image img {
     width: 350px;
     border-radius: 12px;
 }
 
-/* Текст */
+/* Текст акції */
 .sale-text h2 {
     font-size: 42px;
     margin-bottom: 15px;
@@ -918,7 +931,7 @@ body {
     font-weight: bold;
 }
 
-/* Кнопка */
+/* Кнопка в акційному блоці */
 .sale-btn {
     background: #2f63ff;
     color: white;
@@ -931,8 +944,7 @@ body {
     cursor: pointer;
 }
 
-/* ===== ADAPTIVE ===== */
-
+/* Адаптив акційного блоку */
 @media (max-width: 768px) {
 
     .sale-content {
@@ -945,12 +957,12 @@ body {
     }
 }
 
-/* ================= REVIEWS ================= */
-
+/* Блок з відгуками */
 .reviews {
     padding: 100px 20px;
 }
 
+/* Маленький заголовок зверху */
 .reviews-small {
     max-width: 1100px;
     margin: auto;
@@ -961,6 +973,7 @@ body {
     color: #777;
 }
 
+/* Верхня частина блоку */
 .reviews-header {
     max-width: 1100px;
     margin: auto;
@@ -981,7 +994,7 @@ body {
     color: #555;
 }
 
-/* Карточки */
+/* Карточки відгуків */
 .reviews-cards {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -1026,8 +1039,7 @@ body {
     font-size: 14px;
 }
 
-/* ===== ADAPTIVE ===== */
-
+/* Адаптив */
 @media (max-width: 768px) {
 
     .reviews-header {
@@ -1040,8 +1052,8 @@ body {
     }
 }
 
-/* ================= PRODUCTS ================= */
 
+/* Блок з товарами */
 .products {
     padding: 100px 20px;
     background: #ffffff;
@@ -1053,6 +1065,7 @@ body {
     margin-bottom: 50px;
 }
 
+/* Карточки товарів */
 .products-cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1084,8 +1097,7 @@ body {
     font-size: 16px;
 }
 
-/* ===== ADAPTIVE ===== */
-
+/* Адаптив */
 @media (max-width: 768px) {
 
     .products-cards {
@@ -1093,8 +1105,7 @@ body {
     }
 }
 
-/* ================= FAQ ================= */
-
+/* Блок з питаннями */
 .faq {
     padding: 100px 20px;
     text-align: center;
@@ -1119,6 +1130,7 @@ body {
     color: #555;
 }
 
+/* Список питань */
 .faq-list {
     max-width: 800px;
     margin: auto;
@@ -1140,6 +1152,7 @@ body {
     font-size: 18px;
 }
 
+/* Посилання */
 .faq-link {
     display: inline-block;
     margin-top: 30px;
@@ -1147,242 +1160,4 @@ body {
     color: #2f63ff;
     text-decoration: none;
     font-weight: 500;
-}
-
-/* ================= CONTACT ================= */
-
-.contact {
-    padding: 100px 20px;
-    text-align: center;
-    background: #ffffff;
-}
-
-.contact h2 {
-    font-size: 32px;
-    margin-bottom: 10px;
-}
-
-.contact-subtitle {
-    color: #555;
-    margin-bottom: 40px;
-}
-
-.contact-box {
-    max-width: 1100px;
-    margin: auto;
-
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 30px;
-
-    padding: 30px;
-    background: #efeeeb;
-    border-radius: 16px;
-}
-
-/* Форма */
-.contact-form {
-    text-align: left;
-}
-
-.row {
-    display: flex;
-    gap: 20px;
-    margin-bottom: 20px;
-}
-
-.row input {
-    flex: 1;
-    padding: 12px;
-
-    border-radius: 8px;
-    border: 1px solid #ccc;
-}
-
-.role-title {
-    font-size: 14px;
-    margin-bottom: 10px;
-}
-
-.roles {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 20px;
-}
-
-.roles label {
-    font-size: 14px;
-}
-
-textarea {
-    width: 100%;
-    height: 120px;
-
-    padding: 12px;
-    margin-bottom: 20px;
-
-    border-radius: 8px;
-    border: 1px solid #ccc;
-}
-
-.contact-btn {
-    background: #2f63ff;
-    color: white;
-
-    padding: 12px 24px;
-
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-/* Інфо */
-.contact-info {
-    text-align: left;
-}
-
-.contact-info h3 {
-    margin-bottom: 10px;
-}
-
-.contact-info p {
-    color: #555;
-    margin-bottom: 20px;
-}
-
-.info-item {
-    margin-bottom: 10px;
-}
-
-/* ===== ADAPTIVE ===== */
-
-@media (max-width: 768px) {
-
-    .contact-box {
-        grid-template-columns: 1fr;
-    }
-
-    .row {
-        flex-direction: column;
-    }
-
-    .roles {
-        flex-direction: column;
-    }
-}
-
-/* ================= FOOTER ================= */
-
-.footer {
-    background: #000;
-    color: #fff;
-
-    padding: 60px 20px 30px;
-}
-
-.footer-container {
-    max-width: 1100px;
-    margin: auto;
-
-    display: flex;
-    justify-content: space-between;
-    gap: 40px;
-}
-
-/* Лого */
-.footer-logo {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.footer-logo h3 {
-    font-weight: 600;
-}
-
-.footer-btn {
-    background: #2f63ff;
-    color: white;
-
-    padding: 10px 20px;
-
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-
-    width: fit-content;
-}
-
-/* Лінки */
-.footer-links {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 40px;
-}
-
-.footer-title {
-    font-size: 14px;
-    color: #aaa;
-    margin-bottom: 10px;
-}
-
-.footer-links a {
-    display: block;
-    margin-bottom: 8px;
-
-    text-decoration: none;
-    color: #fff;
-    font-size: 14px;
-}
-
-/* Нижня частина */
-.footer-bottom {
-    max-width: 1100px;
-    margin: 40px auto 0;
-    padding-top: 20px;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-
-    border-top: 1px solid #333;
-}
-
-.footer-socials span {
-    margin-right: 10px;
-    cursor: pointer;
-}
-
-.footer-policy a {
-    margin-left: 15px;
-
-    color: #fff;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-/* ===== ADAPTIVE ===== */
-
-@media (max-width: 768px) {
-
-    .footer-container {
-        flex-direction: column;
-    }
-
-    .footer-links {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .footer-bottom {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .fade {
-        opacity: 0;
-        transform: translateY(10px);
-        transition: all 0.4s ease;
-    }
 }

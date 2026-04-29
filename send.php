@@ -1,56 +1,85 @@
 <?php
 
+// підключення до БД (локально тестував)
 $conn = new mysqli("localhost", "root", "", "site_db");
 
 if ($conn->connect_error) {
-    die("Помилка підключення");
+    echo "db_error";
+    exit;
 }
 
-$stmt = $conn->prepare("INSERT INTO contacts (first_name, last_name, email, phone, role, message) VALUES (?, ?, ?, ?, ?, ?)");
+// перевіряємо на пусті поля
+$fname = $_POST['first_name'] ?? "";
+$lname = $_POST['last_name'] ?? "";
+$email = $_POST['email'] ?? "";
+$phone = $_POST['phone'] ?? "";
+$role  = $_POST['role'] ?? "";
+$msg   = $_POST['message'] ?? "";
 
-$stmt->bind_param("ssssss", 
-    $_POST['first_name'],
-    $_POST['last_name'],
-    $_POST['email'],
-    $_POST['phone'],
-    $_POST['role'],
-    $_POST['message']
-);
+if ($fname === "" || $email === "") {
+    echo "missing_data";
+    exit;
+}
 
-if ($stmt->execute()) {
+// підготовлений запит (щоб не було проблем з SQL)
+$sql = "INSERT INTO contacts (first_name, last_name, email, phone, role, message) 
+        VALUES (?, ?, ?, ?, ?, ?)";
 
-    // ================= ЗАПИС У ФАЙЛ =================
+$stmt = $conn->prepare($sql);
 
-    $file = "contacts.json";
+if (!$stmt) {
+    echo "prepare_fail";
+    exit;
+}
 
-    // читаємо існуючі дані
-    $contacts = file_exists($file)
-        ? json_decode(file_get_contents($file), true)
-        : [];
+$stmt->bind_param("ssssss", $fname, $lname, $email, $phone, $role, $msg);
 
-    // новий запис
-    $newContact = [
-        "first_name" => $_POST['first_name'],
-        "last_name" => $_POST['last_name'],
-        "email" => $_POST['email'],
-        "phone" => $_POST['phone'],
-        "role" => $_POST['role'],
-        "message" => $_POST['message'],
-        "time" => date("Y-m-d H:i:s")
+$ok = $stmt->execute();
+
+if ($ok) {
+
+    // паралельно ще зберігаємо в json
+    $jsonFile = __DIR__ . "/contacts.json";
+
+    if (file_exists($jsonFile)) {
+        $raw = file_get_contents($jsonFile);
+        $list = json_decode($raw, true);
+
+        if (!is_array($list)) {
+            $list = []; // був випадок що файл поламався
+        }
+    } else {
+        $list = [];
+    }
+
+    $list[] = [
+        "first_name" => $fname,
+        "last_name"  => $lname,
+        "email"      => $email,
+        "phone"      => $phone,
+        "role"       => $role,
+        "message"    => $msg,
+        "created"    => date("Y-m-d H:i:s"),
+        "ip"         => $_SERVER['REMOTE_ADDR'] ?? "unknown"
     ];
 
-    // додаємо
-    $contacts[] = $newContact;
+    $saved = file_put_contents(
+        $jsonFile,
+        json_encode($list, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)
+    );
 
-    // зберігаємо
-    file_put_contents($file, json_encode($contacts, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    // на всякий випадок залишаємо перевірку
+    if ($saved === false) {
+        echo "saved_db_only";
+        exit;
+    }
 
-    echo "success";
+    echo "ok";
 
 } else {
-    echo "error";
+    // для себе дивився помилки при тестах
+    echo "sql_error";
 }
 
 $stmt->close();
 $conn->close();
-?>
