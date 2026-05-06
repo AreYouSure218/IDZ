@@ -74,7 +74,7 @@ if ($ok) {
         exit;
     }
 
-    echo "ok";
+    echo "success";
 
 } else {
     // для себе дивився помилки при тестах
